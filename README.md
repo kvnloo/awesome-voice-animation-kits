@@ -121,7 +121,7 @@ Projects that build on the kits above.
 |---|---|
 | <img src="media/ice-orb.webp" width="180" alt="ice-orb preview"> | [ice-orb](https://kvnloo.github.io/ice-orb/demo/) — Calm ice sphere with idle, listening, thinking, talking and lane orbits · `IceOrb` · Web (canvas) · MIT ([source](https://github.com/kvnloo/ice-orb)) |
 | <img src="media/thinking-orbs-kvnloo.webp" width="180" alt="thinking-orbs (kvnloo fork) preview"> | [thinking-orbs (kvnloo fork)](https://github.com/kvnloo/thinking-orbs) — Fork of Thinking Orbs used as the orb engine for lanes-kit · `ThinkingOrb + engine` · React · MIT |
-| <img src="media/lanes-kit.webp" width="180" alt="lanes-kit (coming soon) preview"> | **lanes-kit (coming soon)** — Voice orb with helper-model lanes orbiting it; not public yet · `VoiceOrb, LaneOrbit, LaneRail` · Framework-free JS · MIT |
+| <img src="media/lanes-kit.webp" width="180" alt="lanes-kit preview"> | [lanes-kit](https://kvnloo.github.io/lanes-kit/demo/) — Helper-model lanes orbiting a voice orb, a results blackboard and a council, on top of thinking-orbs or ice-orb; 7 themes and a phone layout · `LanesPanel, LaneOrbit, BlackboardFeed` · Framework-free JS · MIT ([source](https://github.com/kvnloo/lanes-kit)) |
 
 ## Machine-readable list
 
