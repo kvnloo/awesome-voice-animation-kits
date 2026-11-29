@@ -1,167 +1,132 @@
 # Awesome Voice Animation Kits [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> A curated list of voice, orb and agent-presence animation kits, plus layers that extend them.
+> Ready-made animations that show a voice or AI agent's conversation state: voice orbs, speaking/listening/thinking indicators, and live voice waveforms.
 
-Voice agents need a face: something that breathes while idle, opens up while listening, churns while thinking and pulses while speaking. This list collects the libraries that draw those states, from single orbs to full realtime voice kits, and the shader, motion and design-tool runtimes underneath them. Every entry was checked against its repository or site; `data/libraries.json` has stars, licence and last-commit dates.
+## Inclusion criterion
+
+An entry must ship, **out of the box**, a ready-made animated visual whose job is to show a voice/agent conversation state: a voice orb, a speaking/listening/thinking indicator, or a waveform/bar visualizer driven by live mic or agent speech.
+
+- For big kits, only the specific voice components are listed and linked.
+- General engines, shaders, motion libraries, SDKs without visuals and chat kits are out, even if you could build an orb with them.
+- Thinking/loading indicators count only if they were made for AI agent presence.
+- Every entry was checked by looking at a real frame of its demo or README media on 2026-11-28. The preview next to it is that frame (README media from permissively licensed repos, or our own screenshot of the public demo).
 
 ## Contents
 
 - [Voice orbs](#voice-orbs)
-- [Waveforms & visualizers](#waveforms--visualizers)
-- [Agent presence & thinking indicators](#agent-presence--thinking-indicators)
-- [Full voice-agent UI kits](#full-voice-agent-ui-kits)
-- [Shaders & blobs](#shaders--blobs)
-- [Motion engines for voice states](#motion-engines-for-voice-states)
-- [Design-tool runtimes](#design-tool-runtimes)
+- [Waveform & bar visualizers](#waveform--bar-visualizers)
+- [Speaking/listening indicators](#speakinglistening-indicators)
+- [Agent thinking/presence indicators](#agent-thinkingpresence-indicators)
+- [Voice components inside larger kits](#voice-components-inside-larger-kits)
+- [Native (iOS/Android/Flutter)](#native-iosandroidflutter)
 - [Layers](#layers)
-  - [Layering ethos](#layering-ethos)
 - [Machine-readable list](#machine-readable-list)
 - [Contributing](#contributing)
 
 ## Voice orbs
 
-Orbs and glows that show a voice agent idling, listening, thinking and speaking.
+Orbs and blobs that idle, listen, think and speak.
 
-- [expo-thinking-orbs](https://github.com/mahdidavoodi7/expo-thinking-orbs) - Dotted thinking indicators plus a voice-agent orb. `React Native / Expo · MIT`
-- [grok-bot-emoji](https://github.com/ngocdevv/grok-bot-emoji) - Recreation of the animated Grok bot orb. `React Native Skia + Reanimated · MIT`
-- [orb-ui](https://github.com/exprmntl/orb-ui) - Voice orb components with adapters for Vapi, ElevenLabs, LiveKit, Pipecat, OpenAI. `React · MIT`
-- [OrbKit](https://github.com/zzzzshawn/orbkit) - 30+ shader orbs that react to idle, thinking and speaking. `React + WebGL (shadcn registry) · MIT`
-- [orbloom](https://github.com/rickybharti/orbloom) - Living, voice-reactive glass orb (Grok-voice style). `Vanilla JS / WebGL · MIT`
-- [OrbMotion](https://github.com/valentineRutto/OrbMotionKMPLibrary) - Expressive orb animations for AI and agent activity. `Kotlin Multiplatform / Compose · MIT`
-- [React Bits](https://github.com/DavidHDev/react-bits) - Animated components incl. Orb, Aurora, Iridescence, Threads backgrounds. `React · MIT + Commons Clause`
-- [Voice Glow](https://libraries.dev/voice) - Audio-reactive voice glow, 3 types, idle/listening/speaking states, light & dark. `React · MIT`
-- [voice-orb](https://github.com/imuvrays1/voice-orb) - Single audio-reactive orb for voice interfaces. `WebGL2 · MIT`
-- [voiceorbs](https://github.com/amunozdev/voiceorbs) - 15+ copy-paste audio-reactive orbs for voice assistants. `React (shadcn registry) · MIT`
+| Preview | Entry |
+|---|---|
+| <img src="media/ai-orb-weeeha.webp" width="180" alt="AI-Orb preview"> | [AI-Orb](https://github.com/weeeha/AI-Orb) — Audio-reactive orb with idle, listening, thinking and speaking states · `AIOrb` · React + WebGL · MIT |
+| <img src="media/glasatarjs.webp" width="180" alt="glasatar.js preview"> | [glasatar.js](https://github.com/jimhill/glasatarjs) — Voice visualizer seen through textured privacy glass: a blob that swells with speech · `Glasatar` · React + WebGL · MIT |
+| <img src="media/glass-voice-orb-study.webp" width="180" alt="Glass Voice Orb Study preview"> | [Glass Voice Orb Study](https://zq52xy.github.io/glass-voice-orb-study/) — Liquid-glass voice orb with hold-to-speak, thinking and answer states · `WebGL page` · WebGL (vanilla) · Non-commercial study (custom) ([source](https://github.com/zq52xy/glass-voice-orb-study)) |
+| <img src="media/lalia.webp" width="180" alt="lalia preview"> | [lalia](https://lalia.offbrand.design) — Audio-reactive orbs for voice AI agents (ElevenLabs/LiveKit adapters) · `Orb (9 looks)` · React / vanilla JS + WebGL · MIT ([source](https://github.com/mbenhard/lalia)) |
+| <img src="media/orb-ui.webp" width="180" alt="orb-ui preview"> | [orb-ui](https://orb-ui.com) — Voice orb with adapters for Vapi, ElevenLabs, LiveKit, Pipecat, OpenAI Realtime, Gemini Live · `Orb + voice adapters` · React · MIT ([source](https://github.com/exprmntl/orb-ui)) |
+| <img src="media/orbkit.webp" width="180" alt="OrbKit preview"> | [OrbKit](https://orbkit.zzzzshawn.cloud) — 30+ shader orbs with idle, thinking and speaking states · `Shader orbs (shdr-*) with state prop` · React + WebGL (shadcn registry) · MIT runtime; 19 orbs non-commercial (XorDev terms) ([source](https://github.com/zzzzshawn/orbkit)) |
+| <img src="media/orbloom.webp" width="180" alt="orbloom preview"> | [orbloom](https://github.com/rickybharti/orbloom) — Voice-reactive glass orb (Grok-voice style) with mic input and product states · `createOrb()` · Vanilla JS + WebGL · MIT |
+| <img src="media/orbo.webp" width="180" alt="Orbo (orbo-voice) preview"> | [Orbo (orbo-voice)](https://github.com/jonatassales/orbo) — SSR-safe AI voice orb web component · `<orbo-voice> web component` · Web component (framework-agnostic) · MIT |
+| <img src="media/react-ai-voice-visualizer.webp" width="180" alt="react-ai-voice-visualizer preview"> | [react-ai-voice-visualizer](https://github.com/chevgan/react-ai-voice-visualizer) — Orb that switches idle, thinking and speaking, plus live waveforms · `VoiceOrb, waveform components` · React · MIT |
+| <img src="media/voice-orb.webp" width="180" alt="Voice orb (UV) preview"> | [Voice orb (UV)](https://imuvrays1.github.io/voice-orb/) — Audio-reactive fluid orb with six voice-agent states (dormant to talking) · `VoiceOrb` · React + WebGL2 · MIT ([source](https://github.com/imuvrays1/voice-orb)) |
+| <img src="media/voiceorbs.webp" width="180" alt="VoiceOrbs preview"> | [VoiceOrbs](https://voiceorbs.vercel.app) — 20 audio-reactive orbs sharing one 7-state voice contract · `20 orb components` · React (copy-paste) · MIT ([source](https://github.com/amunozdev/voiceorbs)) |
 
-## Waveforms & visualizers
+## Waveform & bar visualizers
 
-Bars, waves and spectra driven by microphone or playback audio.
+Waves and bars driven by live mic input or agent speech.
 
-- [audioMotion-analyzer](https://github.com/hvianna/audioMotion-analyzer) - Real-time high-resolution spectrum analyzer (bars, radial, LED). `Vanilla JS · AGPL-3.0`
-- [butterchurn](https://github.com/jberg/butterchurn) - Milkdrop music visualizer in the browser. `WebGL · MIT`
-- [Meyda](https://github.com/meyda/meyda) - Audio feature extraction (RMS, spectral centroid, MFCC) for reactive visuals. `Web Audio · MIT`
-- [peaks.js](https://github.com/bbc/peaks.js) - Zoomable waveform view with segments and points. `Vanilla JS · LGPL-3.0`
-- [react-audio-visualize](https://github.com/samhirtarif/react-audio-visualize) - Live mic bars and recorded-audio waveform. `React · MIT`
-- [react-native-audio-waveform](https://github.com/SimformSolutionsPvtLtd/react-native-audio-waveform) - Live recording and playback waveforms. `React Native · MIT`
-- [react-siriwave](https://github.com/JoeyKo/react-siriwave) - React wrapper for SiriWave. `React · MIT (npm)`
-- [react-voice-visualizer](https://github.com/YZarytskyi/react-voice-visualizer) - Record + live voice waveform visualizer. `React · MIT`
-- [SiriWave](https://github.com/kopiro/siriwave) - IOS 9+ and classic Siri waveforms. `Vanilla JS (canvas) · MIT`
-- [Tone.js](https://github.com/Tonejs/Tone.js) - Audio framework whose analyser/meter nodes drive audio-reactive visuals. `Web Audio · MIT`
-- [voice-change-o-matic](https://github.com/mdn/voice-change-o-matic) - MDN reference: mic waveform and frequency bars. `Web Audio (canvas) · CC0-1.0`
-- [wave.js](https://github.com/foobar404/wave.js) - Many audio-reactive canvas animation presets. `Vanilla JS · MIT`
-- [wavesurfer.js](https://github.com/katspaugh/wavesurfer.js) - Interactive waveform player, regions, spectrogram, record plugin. `Vanilla JS · BSD-3-Clause`
+| Preview | Entry |
+|---|---|
+| <img src="media/react-audio-visualize.webp" width="180" alt="react-audio-visualize preview"> | [react-audio-visualize](https://github.com/samhirtarif/react-audio-visualize) — Live bar visualizer for a MediaRecorder mic stream · `LiveAudioVisualizer` · React · MIT |
+| <img src="media/react-voice-visualizer.webp" width="180" alt="react-voice-visualizer preview"> | [react-voice-visualizer](https://github.com/YZarytskyi/react-voice-visualizer) — Recording visualizer: bars draw live from the mic, then a waveform · `VoiceVisualizer` · React · MIT |
+| <img src="media/siriwave.webp" width="180" alt="SiriWave preview"> | [SiriWave](http://kopiro.github.io/siriwave/) — The Siri waveform, classic and iOS 9 styles · `SiriWave (classic, iOS9)` · Vanilla JS · MIT ([source](https://github.com/kopiro/siriwave)) |
+| <img src="media/voice-visualizer-css.webp" width="180" alt="voice-visualizer preview"> | [voice-visualizer](https://github.com/jessekorzan/voice-visualizer) — Simple CSS bar visualizer for voice UI · `CSS bars` · HTML/CSS · MIT |
 
-## Agent presence & thinking indicators
+## Speaking/listening indicators
 
-Loaders, spinners and status orbs for agents that are working.
+Glows, rings and ripples that say "I'm listening" or "I'm talking".
 
-- [cli-spinners](https://github.com/sindresorhus/cli-spinners) - 70+ text spinners incl. braille dots. `JSON / terminal · MIT`
-- [dot/matrix](https://icons.icantcode.fyi/) - Library of quiet dot-matrix loaders. `Web · Unspecified`
-- [img-fx](https://github.com/Jakubantalik/img-fx) - Image-generation loader and reveal effect. `React · MIT`
-- [ldrs](https://github.com/GriffinJohnston/ldrs) - Lightweight animated loaders. `Web components / React · MIT`
-- [muload](https://muload.dev) - AI loaders for LLM, agent and streaming UIs with a live customizer. `Web (copy-paste) · See site`
-- [prompt-kit](https://github.com/ibelick/prompt-kit) - AI UI parts incl. loaders, thinking bar, reasoning, text shimmer. `React (shadcn) · MIT`
-- [SpinKit](https://github.com/tobiasahlin/SpinKit) - Classic CSS loading spinners. `CSS · MIT`
-- [Thinking Orbs](https://github.com/Jakubantalik/thinking-orbs) - Dotted thought-orb loading indicators, 9 types, light & dark. `React + portable engine · MIT`
-- [thinking-orbs (status orbs)](https://github.com/yogesharc/thinking-orbs) - Agent status orbs: thinking, searching, compacting. `React · MIT`
-- [ThinkingOrbs (SwiftUI)](https://github.com/haplollc/ThinkingOrbs) - Native dotted 3D thinking orbs. `SwiftUI · MIT`
-- [unicode-braille-animations](https://github.com/ledihildawan/unicode-braille-animations) - Zero-dependency braille loading spinners. `JS / CSS · MIT`
+| Preview | Entry |
+|---|---|
+| <img src="media/ios-siri-animation.webp" width="180" alt="ios-siri-animation preview"> | [ios-siri-animation](https://ios-siri-animation.vercel.app) — iOS Siri / Dynamic Island glow that blooms while listening · `Siri glow` · React + WebGL · MIT ([source](https://github.com/neeldedkawala/ios-siri-animation)) |
+| <img src="media/siri-re-shaders.webp" width="180" alt="Siri RE Shaders (glsl-playground) preview"> | [Siri RE Shaders (glsl-playground)](https://aaaa-zhen.github.io/glsl-playground/siri-wave.html) — Recreation of the iOS 27 Siri voice animation in GLSL · `siri-wave.html` · WebGL / GLSL (single file) · MIT (README badge, no LICENSE file) ([source](https://github.com/aaaa-zhen/glsl-playground)) |
+| <img src="media/voice-glow.webp" width="180" alt="Voice Glow (Libraries.dev) preview"> | [Voice Glow (Libraries.dev)](https://libraries.dev/voice) — Glow that rises with your voice from the bottom of a chat input or phone screen · `VoiceGlow (+ VoiceGlowKit for SwiftUI)` · React, SwiftUI · MIT ([source](https://github.com/Jakubantalik/Libraries.dev)) |
+| <img src="media/voice-ring.webp" width="180" alt="Voice Ring (Libraries.dev) preview"> | [Voice Ring (Libraries.dev)](https://libraries.dev/voice-ring) — Voice-reactive ring of light: listening/speaking and processing states · `VoiceRing (+ VoiceRingKit)` · React, SwiftUI · MIT ([source](https://github.com/Jakubantalik/Libraries.dev)) |
 
-## Full voice-agent UI kits
+## Agent thinking/presence indicators
 
-Component kits, starters and SDKs for complete realtime voice frontends.
+Made for AI agent presence: thinking, working, waiting. Generic spinners are not listed.
 
-- [Aceternity UI](https://ui.aceternity.com/) - Animated components incl. background beams, glowing effects. `React · Custom (free + pro)`
-- [agents-kit](https://github.com/agents-ui/agents-kit) - Voice-agent, chat and generative-UI components (LiveKit, ElevenLabs, OrbKit). `React · Non-commercial`
-- [assistant-ui](https://github.com/assistant-ui/assistant-ui) - AI chat UI primitives with voice and streaming states. `React · MIT`
-- [Daily React](https://github.com/daily-co/daily-react) - Hooks for Daily realtime audio and video. `React · BSD-2-Clause`
-- [ElevenLabs UI](https://ui.elevenlabs.io/) - Orb, Waveform, bar visualizer, conversation and voice components. `React (shadcn registry) · MIT`
-- [ElevenLabs UI Vue](https://github.com/vuepont/elevenlabs-ui-vue) - Vue port of ElevenLabs UI incl. orb and waveform. `Vue (shadcn-vue) · MIT`
-- [Gemini Live API Web Console](https://github.com/google-gemini/live-api-web-console) - Live API starter with audio pulse visualizer. `React · Apache-2.0`
-- [Kokonut UI](https://github.com/kokonut-labs/kokonutui) - Components incl. AI voice and AI input animations. `React · MIT`
-- [Layercode JS SDK](https://github.com/layercodedev/layercode-js-sdk) - Client for Layercode voice pipelines with amplitude callbacks. `TypeScript · MIT`
-- [Liquid AI audio car cockpit](https://github.com/Liquid4All/cookbook/tree/main/examples/audio-car-cockpit) - Local voice-assistant cockpit UI example. `Web · Unspecified`
-- [LiveKit agent-starter-react](https://github.com/livekit-examples/agent-starter-react) - Complete voice-agent frontend with agent visualizer. `Next.js · MIT`
-- [LiveKit Agents Playground](https://github.com/livekit/agents-playground) - Test UI for LiveKit agents with audio visualizers. `Next.js · Apache-2.0`
-- [LiveKit Components](https://github.com/livekit/components-js) - BarVisualizer, agent state, audio tracks for realtime voice agents. `React · Apache-2.0`
-- [Magic UI](https://github.com/magicuidesign/magicui) - Animated components incl. orbiting circles, ripple, shimmer. `React · MIT`
-- [OpenAI Agents SDK (JS)](https://github.com/openai/openai-agents-js) - Agents SDK with realtime voice agents. `TypeScript · MIT`
-- [OpenAI Realtime Agents](https://github.com/openai/openai-realtime-agents) - Multi-agent voice demo on the Realtime API. `Next.js · MIT`
-- [OpenAI Realtime Console](https://github.com/openai/openai-realtime-console) - Reference console for the Realtime API with event log and audio. `React · MIT`
-- [Pipecat Voice UI Kit](https://github.com/pipecat-ai/voice-ui-kit) - Components, hooks and templates for voice AI apps. `React · BSD-2-Clause`
-- [shadcn/ui](https://github.com/shadcn-ui/ui) - Base component system most voice kits ship through. `React · MIT`
-- [Ultravox client SDK](https://github.com/fixie-ai/ultravox-client-sdk-js) - Web client for Ultravox realtime voice. `TypeScript · Apache-2.0`
-- [Vapi Web SDK](https://github.com/VapiAI/client-sdk-web) - Web client for Vapi voice agents (volume level events for visuals). `TypeScript · MIT (npm)`
-- [Vercel AI Elements](https://github.com/vercel/ai-elements) - AI UI components incl. reasoning, shimmer, loader. `React (shadcn) · Apache-2.0`
-- [Voicebox](https://github.com/jamiepine/voicebox) - Open-source voice app with live waveform UI (reference app). `Tauri + React · MIT`
+| Preview | Entry |
+|---|---|
+| <img src="media/ai-orb-webkubor.webp" width="180" alt="ai-orb preview"> | [ai-orb](https://webkubor.github.io/ai-orb/) — Small orb showing what an assistant is doing: thinking, working, waiting · `<ai-orb> (6 states)` · Framework-agnostic SVG/JS · MIT ([source](https://github.com/webkubor/ai-orb)) |
+| <img src="media/bot-avatars.webp" width="180" alt="Bot Avatars (Libraries.dev) preview"> | [Bot Avatars (Libraries.dev)](https://libraries.dev/bots) — Animated bot faces with idle, working and sleeping states for agents · `BotAvatar (idle/working/sleeping)` · React (canvas) · MIT ([source](https://github.com/Jakubantalik/Libraries.dev)) |
+| <img src="media/jarvis-orb.webp" width="180" alt="Jarvis Orb preview"> | [Jarvis Orb](https://github.com/TheStack-ai/jarvis-orb) — Desktop orb that morphs while Claude Code is reasoning · `Desktop orb` · Electron / three.js · MIT |
+| <img src="media/jarvis-ai-web-animation.webp" width="180" alt="jarvis-ai-web-animation preview"> | [jarvis-ai-web-animation](https://cyber1443.github.io/jarvis-ai-orb-web-animation/) — Jarvis-style particle orb with idle, thinking, success and alert states · `JarvisOrb` · React + three.js · MIT ([source](https://github.com/cyber1443/jarvis-ai-orb-web-animation)) |
+| <img src="media/thinking-orbs.webp" width="180" alt="Thinking Orbs preview"> | [Thinking Orbs](https://libraries.dev/orbs) — Dotted 3D orbs for thinking, searching, solving, listening · `ThinkingOrb (9 states)` · React (+ SwiftUI, React Native) · MIT ([source](https://github.com/Jakubantalik/thinking-orbs)) |
+| <img src="media/thinking-orbs-yogesharc.webp" width="180" alt="thinking-orbs (status orbs) preview"> | [thinking-orbs (status orbs)](https://thinkingorbs.com) — Animated agent status orbs: thinking, reasoning, searching, compacting · `Status orbs` · React · MIT ([source](https://github.com/yogesharc/thinking-orbs)) |
 
-## Shaders & blobs
+## Voice components inside larger kits
 
-GPU shaders, gradient blobs and 3D engines that most orbs are built on.
+Only the specific voice components are listed, linked to their own pages.
 
-- [Canvas UI](https://canvasui.dev/) - WebGL shader effects over real HTML (html-in-canvas). `React / Vue / Svelte / TS · MIT + Commons Clause`
-- [drei](https://github.com/pmndrs/drei) - R3F helpers incl. MeshDistortMaterial/MeshWobbleMaterial for blob orbs. `React · MIT`
-- [LYGIA](https://github.com/patriciogonzalezvivo/lygia) - Shader function library (noise, SDF, lighting). `GLSL / WGSL · Prosperity 3.0 / Patron`
-- [metal-fx](https://github.com/Jakubantalik/metal-fx) - Animated liquid-metal effect for buttons and UI. `React + WebGL · MIT`
-- [OGL](https://github.com/oframe/ogl) - Minimal WebGL library used by many orb shaders. `WebGL · Unlicense (npm)`
-- [Paper Shaders](https://shaders.paper.design/) - Zero-dependency shaders: mesh gradient, grain, dithering, metaballs, liquid metal. `React / vanilla · Apache-2.0`
-- [React Native Skia](https://github.com/wcandillon/react-native-skia) - Skia canvas and runtime shaders for native orbs. `React Native · MIT`
-- [React Three Fiber](https://github.com/pmndrs/react-three-fiber) - React renderer for three.js. `React · MIT`
-- [ShaderGradient](https://github.com/ruucm/shadergradient) - Moving 3D gradient blobs. `React / Framer / Figma · MIT (npm)`
-- [Spektral (formerly Motion GPU)](https://www.motion-gpu.dev/) - Fullscreen WGSL shaders with framework adapters. `WebGPU; React / Svelte / Vue · MIT`
-- [three.js](https://github.com/mrdoob/three.js) - 3D engine behind most blob and sphere orbs (TSL shaders). `WebGL / WebGPU · MIT`
-- [TypeGPU](https://github.com/software-mansion/TypeGPU) - Type-safe WebGPU; jelly knobs and switches. `WebGPU / TypeScript · MIT`
-- [Unicorn Studio SDK](https://www.unicorn.studio/) - Embed no-code WebGL scenes from unicorn.studio. `Vanilla JS · Unspecified`
-- [unicornstudio-react](https://github.com/diegopeixoto/unicornstudio-react) - React component for Unicorn Studio scenes. `React · MIT`
-- [Vanta.js](https://github.com/tengbao/vanta) - Animated 3D backgrounds (fog, waves, globe). `three.js / p5 · MIT`
+| Preview | Entry |
+|---|---|
+| <img src="media/ai-elements-persona.webp" width="180" alt="AI Elements — Persona preview"> | [AI Elements — Persona](https://elements.ai-sdk.dev/components/persona) — Animated AI persona for idle, listening, thinking, speaking, asleep · `Persona` · React (Rive WebGL2) · Apache-2.0 ([source](https://github.com/vercel/ai-elements)) — [Docs](https://elements.ai-sdk.dev/components/persona), [Source](https://github.com/vercel/ai-elements/blob/main/packages/elements/src/persona.tsx), [Vue port](https://ai-elements-vue.com/components/voice/persona) |
+| <img src="media/elevenlabs-ui.webp" width="180" alt="ElevenLabs UI preview"> | [ElevenLabs UI](https://ui.elevenlabs.io/docs/components/orb) — 3D agent orbs (idle/listening/talking), state-driven bar visualizer, live mic waveform · `Orb, Bar Visualizer, Live Waveform` · React (shadcn registry) · MIT ([source](https://github.com/elevenlabs/ui)) — [Orb](https://ui.elevenlabs.io/docs/components/orb), [Bar Visualizer](https://ui.elevenlabs.io/docs/components/bar-visualizer), [Live Waveform](https://ui.elevenlabs.io/docs/components/live-waveform) |
+| <img src="media/elevenlabs-ui-vue.webp" width="180" alt="ElevenLabs UI Vue preview"> | [ElevenLabs UI Vue](https://elevenlabs-ui-vue.com/docs/components/orb) — Vue ports of the ElevenLabs orb and bar visualizer · `Orb, Bar Visualizer` · Vue (shadcn-vue registry) · MIT ([source](https://github.com/vuepont/elevenlabs-ui-vue)) — [Orb](https://elevenlabs-ui-vue.com/docs/components/orb), [Bar Visualizer](https://elevenlabs-ui-vue.com/docs/components/bar-visualizer) |
+| <img src="media/kokonut-ai-voice.webp" width="180" alt="Kokonut UI — AI Voice preview"> | [Kokonut UI — AI Voice](https://kokonutui.com/docs/components/ai-voice) — Voice input with a scrolling waveform and timer · `AI Voice` · React (shadcn registry) · MIT ([source](https://github.com/kokonut-labs/kokonutui)) |
+| <img src="media/livekit-agents-ui.webp" width="180" alt="LiveKit Agents UI preview"> | [LiveKit Agents UI](https://docs.livekit.io/reference/components/agents-ui/component/agent-audio-visualizer-aura) — Agent audio visualizers that react to the agent's audio track and state · `AgentAudioVisualizerAura / Bar / Radial / Grid / Wave` · React (shadcn registry) · Apache-2.0 ([source](https://github.com/livekit/components-js)) — [Aura](https://docs.livekit.io/reference/components/agents-ui/component/agent-audio-visualizer-aura), [Bar](https://docs.livekit.io/reference/components/agents-ui/component/agent-audio-visualizer-bar), [Radial](https://docs.livekit.io/reference/components/agents-ui/component/agent-audio-visualizer-radial), [Source](https://github.com/livekit/components-js/tree/main/packages/shadcn) |
+| <img src="media/pipecat-voice-ui-kit.webp" width="180" alt="Pipecat Voice UI Kit preview"> | [Pipecat Voice UI Kit](https://github.com/pipecat-ai/voice-ui-kit) — Bot-audio bar visualizer and orb inside the Pipecat console template · `VoiceVisualizer` · React · BSD-2-Clause |
 
-## Motion engines for voice states
+## Native (iOS/Android/Flutter)
 
-Animation engines for moving between voice states.
+SwiftUI, UIKit, Android, Compose, Flutter and React Native.
 
-- [Anime.js](https://animejs.com/) - Lightweight animation engine with auto layout. `Vanilla JS · MIT`
-- [AutoAnimate](https://github.com/formkit/auto-animate) - Zero-config enter/leave/move transitions. `JS / React / Vue · MIT`
-- [cube-motion](https://www.cube-motion.dev/) - Four decided motions with no dials. `JS · MIT`
-- [GSAP](https://github.com/greensock/GSAP) - Timeline animation platform. `Vanilla JS · GSAP Standard (no charge)`
-- [Motion](https://github.com/motiondivision/motion) - Springs, layout and gesture animation (formerly Framer Motion). `React / JS / Vue · MIT`
-- [react-spring](https://github.com/pmndrs/react-spring) - Spring-physics animation. `React · MIT`
-- [Reanimated](https://github.com/software-mansion/react-native-reanimated) - UI-thread animations for native voice states. `React Native · MIT`
-- [Remotion](https://github.com/remotion-dev/remotion) - Programmatic video for rendering voice-state films. `React · Remotion License`
-- [Theatre.js](https://github.com/theatre-js/theatre) - Keyframe editor and sequencer for web animation. `JS / R3F · Apache-2.0`
-- [transitions.dev](https://transitions.dev/) - 43+ crafted UI transitions packaged as an agent skill. `CSS / agent skill · Transitions.dev License`
-
-## Design-tool runtimes
-
-Runtimes that play animations built in Rive or Lottie tools.
-
-- [dotLottie web](https://github.com/LottieFiles/dotlottie-web) - DotLottie player with state machines. `JS / WASM · MIT`
-- [lottie-react-native](https://github.com/lottie-react-native/lottie-react-native) - Native Lottie player. `React Native · Apache-2.0`
-- [lottie-web](https://github.com/airbnb/lottie-web) - After Effects animations rendered from JSON. `Vanilla JS · MIT`
-- [Lottielab](https://www.lottielab.com/) - Browser Lottie editor and exporter. `Web editor · Proprietary (SaaS)`
-- [Rive (web runtime)](https://rive.app/) - State-machine animations (listening/thinking/speaking orbs). `WASM / JS · MIT`
-- [rive-react](https://github.com/rive-app/rive-react) - React runtime for Rive state machines. `React · MIT`
-- [text-to-lottie](https://github.com/diffusionstudio/lottie) - Skill + harness that generates Lottie animations with coding agents. `Agent skill · MIT`
+| Preview | Entry |
+|---|---|
+| <img src="media/ai-voice-orb-flutter.webp" width="180" alt="ai_voice_orb preview"> | [ai_voice_orb](https://govindtank.github.io/ai_voice_orb/) — Gemini-Live-style fluid orb with idle, listening, thinking, speaking, error · `AiVoiceOrb` · Flutter · Apache-2.0 ([source](https://github.com/govindtank/ai_voice_orb)) |
+| <img src="media/apple-intelligence-glow.webp" width="180" alt="AppleIntelligenceGlowEffect preview"> | [AppleIntelligenceGlowEffect](https://github.com/jacobamobin/AppleIntelligenceGlowEffect) — Siri / Apple Intelligence edge glow for iPhone and Watch · `Glow modifiers` · SwiftUI · MIT |
+| <img src="media/audio-waveforms-flutter.webp" width="180" alt="audio_waveforms preview"> | [audio_waveforms](https://pub.dev/packages/audio_waveforms) — Live waveform while recording a voice message · `AudioWaveforms (recorder)` · Flutter · MIT ([source](https://github.com/SimformSolutionsPvtLtd/audio_waveforms)) |
+| <img src="media/expo-thinking-orbs.webp" width="180" alt="expo-thinking-orbs preview"> | [expo-thinking-orbs](https://github.com/mahdidavoodi7/expo-thinking-orbs) — Voice-agent orb plus six dotted thinking states · `VoiceOrb, ThinkingOrb` · React Native / Expo · MIT |
+| <img src="media/orb-flutter.webp" width="180" alt="orb (Flutter) preview"> | [orb (Flutter)](https://github.com/anirudhsharma392/orb) — Multicoloured assistant orb that reacts while listening · `Orb` · Flutter · MIT |
+| <img src="media/orbmotion.webp" width="180" alt="OrbMotion preview"> | [OrbMotion](https://github.com/valentineRutto/OrbMotionKMPLibrary) — Dotted orb animations for AI assistant and agent states · `Orb composables` · Kotlin Multiplatform / Compose · MIT |
+| <img src="media/pxsiriwave9.webp" width="180" alt="PXSiriWave9 preview"> | [PXSiriWave9](https://github.com/prscX/PXSiriWave9) — iOS 9 coloured Siri waveform · `PXSiriWave` · iOS (Objective-C) · Apache-2.0 |
+| <img src="media/rn-audio-waveform.webp" width="180" alt="react-native-audio-waveform preview"> | [react-native-audio-waveform](https://github.com/SimformSolutionsPvtLtd/react-native-audio-waveform) — Live recording waveform in a chat composer · `Waveform (live mode)` · React Native · MIT |
+| <img src="media/rn-magic-orb.webp" width="180" alt="react-native-magic-orb preview"> | [react-native-magic-orb](https://github.com/Ungkarl/react-native-magic-orb) — Apple-Intelligence-style living orb for AI assistants · `MagicOrb` · React Native (Skia + Reanimated) · MIT |
+| <img src="media/siri27.webp" width="180" alt="Siri27SiriAnimation preview"> | [Siri27SiriAnimation](https://github.com/WillSuo-Github/Siri27SiriAnimation) — iOS 27 Siri animation: dots gather into a colour glow · `Siri view` · SwiftUI + Metal · MIT |
+| <img src="media/siri-wave-flutter.webp" width="180" alt="siri_wave preview"> | [siri_wave](https://halildurmus.github.io/siri_wave/) — iOS 7 and iOS 9 Siri waveforms · `SiriWaveform` · Flutter · BSD-3-Clause ([source](https://github.com/halildurmus/siri_wave)) |
+| <img src="media/siriwave-swift.webp" width="180" alt="SiriWave (Swift) preview"> | [SiriWave (Swift)](https://github.com/mapo80/SiriWave) — Swift port of the iOS 9 Siri waveform · `SiriWaveView` · iOS (Swift) · MIT |
+| <img src="media/swiftsiriwaveformview.webp" width="180" alt="SwiftSiriWaveformView preview"> | [SwiftSiriWaveformView](https://github.com/alankarmisra/SwiftSiriWaveformView) — Siri (iOS 7) waveform driven by mic level · `SwiftSiriWaveformView` · UIKit (Swift) · MIT |
+| <img src="media/thinkingorbs-swiftui.webp" width="180" alt="ThinkingOrbs (SwiftUI) preview"> | [ThinkingOrbs (SwiftUI)](https://github.com/haplollc/ThinkingOrbs) — Dotted 3D thinking orbs: working, searching, listening, composing · `ThinkingOrb` · SwiftUI · MIT |
+| <img src="media/voiceripple.webp" width="180" alt="VoiceRipple preview"> | [VoiceRipple](https://github.com/wotomas/VoiceRipple) — Record button whose ripple grows with the user's voice · `VoiceRippleView` · Android (Java) · Apache-2.0 |
+| <img src="media/waveformview-ios.webp" width="180" alt="WaveformView-iOS preview"> | [WaveformView-iOS](https://github.com/jyunderwood/WaveformView-iOS) — Siri-style waveform that follows the microphone while recording · `WaveformView` · UIKit (Swift) · MIT |
+| <img src="media/zlsinuswaveview.webp" width="180" alt="ZLSinusWaveView preview"> | [ZLSinusWaveView](https://github.com/zhxnlai/ZLSinusWaveView) — Siri-like voice wave driven by mic input · `ZLSinusWaveView` · iOS (Objective-C, EZAudio) · BSD-3-Clause |
 
 ## Layers
 
-Kits that do not replace a base library but add capabilities on top of one.
+Projects that build on the kits above.
 
-### Layering ethos
-
-A layer adds capabilities (lanes, a blackboard, a council of helper models) without restyling the base kit. Each adapter keeps the base library's own look, motion and API idioms: an orb from Thinking Orbs still moves like Thinking Orbs, an ElevenLabs orb still takes ElevenLabs props, and the layer only draws around it. If a feature needs the base to change, it goes upstream to that library, not into the layer.
-
-- [thinking-orbs (kvnloo fork)](https://github.com/kvnloo/thinking-orbs) - Fork of Thinking Orbs used as the base engine for the layered kits. `React + portable engine · MIT`
-- [ice-orb](https://github.com/kvnloo/ice-orb) - Radial ice-blue voice orb: two glows, drifting specks, breathing, listening rings, optional comet-tail lane orbits. [Demo](https://kvnloo.github.io/ice-orb/demo/). `Framework-free · MIT`
-- **lanes-kit** (coming soon) - Layer: lanes, blackboard and council UI on top of any orb library via adapters. `Framework-free (ES module)`
+| Preview | Entry |
+|---|---|
+| <img src="media/ice-orb.webp" width="180" alt="ice-orb preview"> | [ice-orb](https://kvnloo.github.io/ice-orb/demo/) — Calm ice sphere with idle, listening, thinking, talking and lane orbits · `IceOrb` · Web (canvas) · MIT ([source](https://github.com/kvnloo/ice-orb)) |
+| <img src="media/thinking-orbs-kvnloo.webp" width="180" alt="thinking-orbs (kvnloo fork) preview"> | [thinking-orbs (kvnloo fork)](https://github.com/kvnloo/thinking-orbs) — Fork of Thinking Orbs used as the orb engine for lanes-kit · `ThinkingOrb + engine` · React · MIT |
+| <img src="media/lanes-kit.webp" width="180" alt="lanes-kit (coming soon) preview"> | **lanes-kit (coming soon)** — Voice orb with helper-model lanes orbiting it; not public yet · `VoiceOrb, LaneOrbit, LaneRail` · Framework-free JS · MIT |
 
 ## Machine-readable list
 
-[`data/libraries.json`](data/libraries.json) lists every entry with `name`, `url`, `repo`, `category`, `framework`, `licence`, `stars`, `last_commit`, `renders`, `source` (`bookmark`, `web` or `kevin`), `bookmark_url` (the public post that surfaced it, if any) and `verified_at`. Star counts and dates are a snapshot from the verification date.
+[`data/libraries.json`](data/libraries.json) (v2) has every entry with component, licence, stars, last commit, `evidence_image`, `evidence_note` and `verified_at`.
 
 ## Contributing
 
-Contributions are welcome. Read the [contribution guidelines](contributing.md) first.
-
----
-
-Curated with an AI agent, reviewed by the owner. Licensed [CC0 1.0](LICENSE).
+See [contributing.md](contributing.md). New entries need a link to a frame that shows the voice animation.
