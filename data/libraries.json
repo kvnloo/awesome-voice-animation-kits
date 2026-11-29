@@ -1265,13 +1265,14 @@
     "repo": null,
     "category": "Layers",
     "framework": "Framework-free",
-    "licence": "TBD",
+    "licence": "MIT",
     "stars": null,
     "last_commit": null,
     "renders": "radial ice-blue voice orb: two glows, drifting specks, breathing, listening rings, comet-tail lane dots (coming soon)",
     "source": "kevin",
     "bookmark_url": null,
-    "verified_at": "2026-11-28"
+    "verified_at": "2026-11-28",
+    "coming_soon": null
   },
   {
     "name": "lanes-kit",

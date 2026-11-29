@@ -151,7 +151,7 @@ Kits that do not replace a base library but add capabilities on top of one.
 A layer adds capabilities (lanes, a blackboard, a council of helper models) without restyling the base kit. Each adapter keeps the base library's own look, motion and API idioms: an orb from Thinking Orbs still moves like Thinking Orbs, an ElevenLabs orb still takes ElevenLabs props, and the layer only draws around it. If a feature needs the base to change, it goes upstream to that library, not into the layer.
 
 - [thinking-orbs (kvnloo fork)](https://github.com/kvnloo/thinking-orbs) - Fork of Thinking Orbs used as the base engine for the layered kits. `React + portable engine · MIT`
-- **ice-orb** (coming soon) - Radial ice-blue voice orb: two glows, drifting specks, breathing, listening rings, comet-tail lane dots. `Framework-free`
+- [ice-orb](https://github.com/kvnloo/ice-orb) - Radial ice-blue voice orb: two glows, drifting specks, breathing, listening rings, optional comet-tail lane orbits. [Demo](https://kvnloo.github.io/ice-orb/demo/). `Framework-free · MIT`
 - **lanes-kit** (coming soon) - Layer: lanes, blackboard and council UI on top of any orb library via adapters. `Framework-free (ES module)`
 
 ## Machine-readable list
